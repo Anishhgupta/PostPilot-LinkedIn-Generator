@@ -22,7 +22,9 @@ PostPilot is a LangGraph-powered AI writing assistant that transforms a topic in
 
 ## 🚀 Live Demo
 
-[![Streamlit App](https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://postpilot-linkedin-generator-afqkvfplrmmj8mkjb3yeta.streamlit.app/)
+Experience PostPilot directly through the deployed Streamlit application.
+
+🔗 **[Launch PostPilot — AI LinkedIn Post Generator](https://postpilot-linkedin-generator-afqkvfplrmmj8mkjb3yeta.streamlit.app/)**
 
 ## Screenshots
 
