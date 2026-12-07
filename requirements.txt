@@ -1,0 +1,7 @@
+streamlit
+python-dotenv
+langgraph
+langchain-core
+langchain-groq
+langchain-tavily
+langchain-nvidia-ai-endpoints

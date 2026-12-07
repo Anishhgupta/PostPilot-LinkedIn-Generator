@@ -1,0 +1,26 @@
+digraph PostPilot {
+ graph [rankdir=TB, bgcolor="#101827", pad="0.4", nodesep="0.46", ranksep="0.48", fontname="DejaVu Sans", label="POSTPILOT   /   ITERATIVE WRITING WORKFLOW", labelloc=t, fontcolor="#e5edff", fontsize=19];
+ node [shape=box, style="rounded,filled", fillcolor="#1d2a43", color="#546b96", fontcolor="#eef4ff", fontname="DejaVu Sans", fontsize=12, margin="0.20,0.13"];
+ edge [color="#91a9d1", fontcolor="#d0def9", fontname="DejaVu Sans", fontsize=10, arrowsize=.75];
+ input [label="01  Streamlit\nUser topic", fillcolor="#25436a"];
+ writer [label="02  Writer agent\nGroq · GPT-OSS 20B", fillcolor="#283d66"];
+ toolcheck [label="Search needed?", shape=diamond, fillcolor="#29354e"];
+ tools [label="Tavily web search\nReturn evidence", fillcolor="#174b58", color="#39a9b7"];
+ extract [label="03  Extract draft\nStore generated text"];
+ review [label="04  Reviewer agent\nNVIDIA Nemotron", fillcolor="#45335e", color="#937bc5"];
+ decision [label="Approved?", shape=diamond];
+ cap [label="3 drafts reached?", shape=diamond];
+ revise [label="Revise using feedback", fillcolor="#493d27",color="#d3a656"];
+ accepted [label="Approved draft", fillcolor="#19483f", color="#55bca0"];
+ stopped [label="Latest draft\nManual review needed", fillcolor="#493d27",color="#d3a656"];
+ output [label="05  Streamlit result\nEdit · Download · Revision history",fillcolor="#25436a"];
+ input -> writer -> toolcheck;
+ toolcheck -> tools [label="Yes"]; tools -> writer [label="Tool results",constraint=false];
+ toolcheck -> extract [label="No"]; extract -> review -> decision;
+ decision -> accepted [label="Yes"]; decision -> cap [label="No"];
+ cap -> stopped [label="Yes"]; cap -> revise [label="No"]; revise -> writer [label="Next draft",constraint=false,color="#e0af5e"];
+ accepted -> output; stopped -> output;
+ {rank=same;toolcheck;tools}
+ {rank=same;cap;revise}
+ {rank=same;accepted;stopped}
+}
