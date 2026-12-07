@@ -20,6 +20,10 @@ PostPilot is a LangGraph-powered AI writing assistant that transforms a topic in
 - **Interactive dashboard:** live workflow updates, attempt metrics, editable output and revision history.
 - **Export:** download the generated post as a text file. Nothing is automatically published.
 
+## 🚀 Live Demo
+
+[![Streamlit App](https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://postpilot-linkedin-generator-afqkvfplrmmj8mkjb3yeta.streamlit.app/)
+
 ## Screenshots
 
 ### 1. Dashboard and topic input
